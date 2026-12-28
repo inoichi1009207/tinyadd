@@ -25,6 +25,7 @@ python reference.py basics --quick --device cpu
 | [01 · 训练一个加法器](basics/README.md) | 补全 13 个函数或方法，从 Dataset、DataLoader 到反向传播、验证和存盘 | 自测全部通过，得到模型、训练记录和两项测试准确率 |
 | [02 · 把进位链拉长](carry/README.md) | 写 4 个出题函数，控制最长进位链，比较两个训练集 | 能按链长读懂报告，并挑出一道具体的错题解释 |
 | [03 · 多做新题还是多练几轮](scale/README.md) | 复跑对照实验，固定更新次数，比较不同题量 | 能区分题量、训练步数和随机种子的影响 |
+| [04 · 进位链泛化矩阵](transfer/README.md) | 固定训练预算，测试 12 种训练上限，再只改一个输入位观察错误 | 能用成对样本检验自己对模型的猜测 |
 
 **第一次做，先打开 [一道 5 + 3 如何走进模型](basics/START.md)。** 接着从仓库根目录执行下面两条命令。
 
@@ -58,6 +59,6 @@ python reference.py carry --quick --device cpu
 python reference.py carry --cutoff 5 --epochs 50 --device cpu
 ```
 
-最后一条会分别训练两个 12 位加法器。先猜一猜，训练只见过最长链不超过 5 的题，遇到链长 6 时整题正确率会是多少？跑完后打开输出目录里的 `observations.md`，找第 6 行链长对应的结果，再看 `short_errors.csv` 里究竟错了哪几位。
+最后一条会分别训练两个 12 位加法器。先猜一猜，训练只见过最长链不超过 5 的题，遇到链长 6 时整题正确率会是多少？跑完后打开输出目录里的 `observations.md`，找标为 `6` 的链长行，再看 `short_errors.csv` 里究竟错了哪几位。
 
 [参考实现和自测](solutions/README.md) · [已有实验结果与复现方法](scale/README.md)
